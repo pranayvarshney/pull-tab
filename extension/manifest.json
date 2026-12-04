@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Pull Tab",
-  "description": "A live list of your open GitHub pull requests.",
-  "version": "1.1.0",
+  "description": "Your open GitHub pull requests and outstanding review requests in one tab.",
+  "version": "1.2.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwiZ9cC2yMc7vGXWGGv1BD7Nl/j9qrB9+tdwpv0XFaKlZK4HYLHxZvWicORRTkoC4FmkHL/EBpTz8yhEr8JifLd+zZpdgNoRyb0hjz9H6En1FLEqv52EIE2cr5A+4YjpkXdLTW5Wn+iOVsnnR+3xe4g690BMIUBAnxukq4jinDm3wuvxi75OdYRNnZ7gTK5SHapS1nSt3LZmYRB9IJur5gUjK2Rze/Q9GzQmBCsOuO6A99Col0vMV2kT6xm5Lo6WcrEPSsJeT2vSItHUk3kOyK+kNAWr59BBBXsn4kxQIz98BISowiE045G5VrZyDNvl2UpggEylDW2ei6hIo8z+TFwIDAQAB",
   "permissions": [
     "nativeMessaging",

@@ -57,7 +57,7 @@ def group_branch_stacks(prs):
             pr["stackEntry"] = {"position": position}
 
 
-def list_pull_requests():
+def list_pull_requests(qualifier="author:@me"):
     gh = shutil.which("gh", path="/opt/homebrew/bin:/usr/local/bin:/usr/bin")
     if not gh:
         raise ValueError("GitHub CLI is missing. Install it with Homebrew using brew install gh.")
@@ -68,14 +68,15 @@ def list_pull_requests():
     env.update(GH_HOST="github.com", GH_PROMPT_DISABLED="1", GH_NO_UPDATE_NOTIFIER="1")
 
     query = """
-      query($endCursor: String) {
-        search(query: "is:pr is:open author:@me sort:updated-desc", type: ISSUE,
+      query($search: String!, $endCursor: String) {
+        viewer { id }
+        search(query: $search, type: ISSUE,
                first: 100, after: $endCursor) {
           issueCount
           pageInfo { hasNextPage endCursor }
           nodes {
             ... on PullRequest {
-              url title number isDraft reviewDecision baseRefName headRefName
+              id url title number isDraft reviewDecision baseRefName headRefName
               author { login } headRepository { nameWithOwner }
               repository { nameWithOwner }
               stack { id number size }
@@ -89,7 +90,8 @@ def list_pull_requests():
       }
     """
     result = subprocess.run(
-        [gh, "api", "graphql", "--paginate", "--slurp", "-f", f"query={query}"],
+        [gh, "api", "graphql", "--paginate", "--slurp", "-f", f"query={query}",
+         "-f", f"search=is:pr is:open {qualifier} sort:updated-desc"],
         cwd=Path.home(), env=env, capture_output=True, text=True, encoding="utf-8",
         timeout=60, check=False,
     )
@@ -98,24 +100,34 @@ def list_pull_requests():
             raise ValueError("Sign in to GitHub CLI with gh auth login --hostname github.com, then refresh.")
         raise ValueError("GitHub CLI could not load your PRs. Check gh auth status or try refreshing.")
 
-    pages = [page["data"]["search"] for page in json.loads(result.stdout)]
+    responses = json.loads(result.stdout)
+    pages = [page["data"]["search"] for page in responses]
     pull_requests = [pr for page in pages for pr in page["nodes"] if pr and pr.get("url")]
     for pr in pull_requests:
         author = (pr.pop("author") or {}).get("login")
+        if author and qualifier != "author:@me":
+            pr["authorLogin"] = author
         reviews = [review for review in pr.pop("latestReviews")["nodes"]
                    if review["author"] and review["author"]["login"] != author]
         reviews.sort(key=lambda review: (review["author"]["__typename"] != "Bot", review["submittedAt"]),
                      reverse=True)
         pr["reviews"] = {"totalCount": len(reviews), "nodes": reviews[:1]}
     group_branch_stacks(pull_requests)
-    return {"pullRequests": pull_requests, "truncated": pages[0]["issueCount"] > LIMIT}
+    return {"pullRequests": pull_requests, "viewerId": responses[0]["data"]["viewer"]["id"],
+            "truncated": pages[0]["issueCount"] > LIMIT}
 
 
 def respond(message):
-    if message != {"action": "listOpenPullRequests"}:
+    if message == {"action": "listOpenPullRequests"}:
+        qualifier = "author:@me"
+    elif message == {"action": "listReviewRequests"}:
+        qualifier = "review-requested:@me -author:@me"
+    elif message == {"action": "listFollowUps"}:
+        qualifier = "reviewed-by:@me -author:@me -review-requested:@me"
+    else:
         return {"error": "The helper received an unsupported request."}
     try:
-        return list_pull_requests()
+        return list_pull_requests(qualifier)
     except subprocess.TimeoutExpired:
         return {"error": "GitHub took too long to respond. Try refreshing."}
     except json.JSONDecodeError:

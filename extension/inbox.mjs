@@ -1,4 +1,6 @@
-export const views = ["All PRs", "Active", "Drafts", "Reviewed", "Stacks"];
+export const reviewView = "Needs my review";
+export const followUpView = "Follow up";
+export const views = ["All PRs", "Active", "Drafts", "Reviewed", "Stacks", reviewView, followUpView];
 
 export function matchesView(pr, view) {
   switch (view) {

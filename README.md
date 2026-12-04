@@ -1,6 +1,6 @@
 # Pull Tab
 
-An Arc and Chrome extension for macOS that lists the open GitHub PRs you authored across every repository your active GitHub CLI account can access, including private repositories. It uses GitHub search through `gh`, independent of the GitHub website's layout. The helper runs only when the extension asks for your PRs and returns PR metadata to the browser.
+An Arc and Chrome extension for macOS that lists your open GitHub PRs and outstanding review requests across every repository your active GitHub CLI account can access, including private repositories. It uses GitHub search through `gh`, independent of the GitHub website's layout. The helper runs only when the extension asks for your PRs and returns PR metadata to the browser.
 
 ![Pull Tab in light mode with active pull requests, a mixed stack, and drafts](docs/screenshots/dashboard.png)
 
@@ -53,6 +53,10 @@ Install Pull Tab from https://github.com/pranayvarshney/pull-tab in my current A
 ## Using Pull Tab
 
 The dashboard refreshes when opened and every two minutes while the tab is running, including in the background. It catches up when you return to a suspended tab. Use **Refresh** for an immediate update. It groups active PRs, drafts, and mixed stacks, shows GitHub review decisions and reviewer names, and keeps the last successful list on-screen if a refresh fails.
+
+Open **Needs my review** for open PRs where GitHub is requesting a review from you or one of your teams. Each row shows the PR author. The queue refreshes every two minutes alongside your authored PRs. If you already have Pull Tab installed, rerun `/usr/bin/python3 install-host.py` from the updated checkout and refresh the dashboard.
+
+**Follow up** lists other people’s open PRs you’ve already reviewed. A fresh request for your review moves a PR back to **Needs my review**. Choose **Remove** to hide a PR from Follow up in this browser profile, or **Undo** to bring it back. Pull Tab stores dismissed PR IDs locally for each GitHub account.
 
 The Reviewed filter includes submitted reviews from teammates and bots. Native GitHub stacks use GitHub’s order. PRs outside a native stack can form a branch stack when a base branch targets another open PR’s head in the same repository.
 

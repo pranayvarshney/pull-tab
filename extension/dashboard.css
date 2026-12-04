@@ -35,6 +35,8 @@ button { cursor: pointer; }
 .view:nth-child(3) .view-name::before { border-radius: 50%; border-style: dashed; }
 .view:nth-child(4) .view-name::before { border-radius: 4px 4px 4px 0; }
 .view:nth-child(5) .view-name::before { box-shadow: -2px 2px var(--bgColor-muted),-3px 3px currentColor; }
+@media(min-width: 801px) { .view:nth-child(6) { margin-top: 8px; } }
+.view:nth-child(6) .view-name::before { border-radius: 50% 50% 50% 0; color: var(--fgColor-attention); }
 .view[aria-pressed=true] { background: var(--bgColor-accent-muted); color: var(--fgColor-accent); font-weight: 650; }
 .count,.lane-count,.depth,.position,.meta { font-variant-numeric: tabular-nums; }
 .count { font-size: 12px; }
@@ -77,6 +79,13 @@ details[open] summary::after { transform: rotate(45deg); }
 .stack .pr-row::before,.stack .pr-row::after { position: absolute; content: ""; left: 25.5px; width: 1px; background: var(--borderColor-default); height: calc(50% - 10px); }
 .stack .pr-row::before { top: 0; } .stack .pr-row::after { bottom: 0; }
 .stack summary + .pr-row::before,.stack .pr-row:last-child::after { display: none; }
+.follow-up-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+.follow-up-row .remove,#undo { color: var(--fgColor-muted); background: transparent; border: 0; padding: 6px 10px; font-size: 12px; }
+.follow-up-row .remove { margin-right: 5px; }
+.follow-up-row .remove:hover,#undo:hover { color: var(--fgColor-accent); text-decoration: underline; }
+#dismissal { margin: 0 0 16px; font-size: 13px; }
+#undo { color: var(--fgColor-accent); }
+.stack summary + .follow-up-row .pr-row::before,.stack .follow-up-row:last-child .pr-row::after { display: none; }
 .single-dot { width: 8px; height: 8px; border: 1.5px solid var(--fgColor-muted); border-radius: 50%; }
 .pr-row[data-state="open"] .single-dot { background: var(--fgColor-success); border-color: var(--fgColor-success); }
 .badge { padding: 3px 8px; border-radius: 5px; background: var(--bgColor-muted); color: var(--fgColor-muted); font-size: 11px; font-weight: 610; white-space: nowrap; }

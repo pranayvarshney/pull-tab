@@ -18,7 +18,10 @@
       <span id="cadence"></span></div></header>
       <div class="toolbar"><input id="filter" aria-label="Search pull requests" type="search" placeholder="Search by title, repository, or number" disabled>
       <button id="open" type="button" disabled>Open in tabs</button></div>
-      <p id="notice" role="alert" hidden></p><div id="results"></div>
+      <p id="notice" role="alert" hidden></p><div id="dismissal" hidden>
+        <span role="status">Removed from Follow up.</span> <button id="undo" type="button">Undo</button>
+      </div>
+      <div id="results"></div>
       <p id="status" role="status"></p>
     </main>
   </div>
