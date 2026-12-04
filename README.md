@@ -2,7 +2,41 @@
 
 An Arc and Chrome extension for macOS that lists the open GitHub PRs you authored across every repository your active GitHub CLI account can access, including private repositories. It uses GitHub search through `gh`, independent of the GitHub website's layout. The helper runs only when the extension asks for your PRs and returns PR metadata to the browser.
 
-## Install in Arc
+![Pull Tab in light mode with active pull requests, a mixed stack, and drafts](docs/screenshots/dashboard.png)
+
+<details>
+<summary>See a PR stack in dark mode</summary>
+
+![Three pull requests in stack order with approved, changes requested, and draft badges](docs/screenshots/stack.png)
+
+</details>
+
+Both screenshots use fictional repositories, pull requests, and reviewers.
+
+## Install with an AI agent
+
+Copy this prompt into a local coding agent on your Mac. An agent with browser control can finish the Arc sidebar setup for you.
+
+```text
+Install Pull Tab from https://github.com/pranayvarshney/pull-tab in my current Arc profile.
+
+1. Reuse my existing checkout, or clone the repo into ~/Developer/pull-tab.
+   Keep that directory in place. Arc loads the extension directly from it.
+2. Check that /usr/bin/python3 is version 3.8+ and gh is installed. Follow the
+   prerequisites below if needed. Check my active GitHub.com login with
+   gh auth status --hostname github.com. If sign-in is needed, let me complete it.
+3. From the checkout, run /usr/bin/python3 install-host.py.
+4. Open arc://extensions/ in my chosen profile. Enable Developer mode and
+   Load unpacked using the extension directory printed by the installer.
+   If Pull Tab is already loaded from this checkout, use Reload instead.
+5. Open Pull Tab from the extensions menu if its dashboard isn't already open.
+   Check the actual Arc sidebar. If the dashboard is in Today, press ⌘D on it
+   and verify that it appears above New Tab in the current Space.
+6. Click Refresh and verify an “Updated at” timestamp. Zero open PRs is fine.
+   If you lack browser control, give me the exact folder path and remaining clicks.
+```
+
+## Install in Arc manually
 
 1. On macOS, install Python 3.8 or newer at `/usr/bin/python3` through the Xcode Command Line Tools (`xcode-select --install`) if needed. Install GitHub CLI with `brew install gh`. Run `gh auth status` to check your GitHub.com login. If you need to sign in, use `gh auth login --hostname github.com`.
 2. Clone the repository into a directory you plan to keep and register the helper.
@@ -13,7 +47,10 @@ An Arc and Chrome extension for macOS that lists the open GitHub PRs you authore
    /usr/bin/python3 install-host.py
    ```
 3. In Arc, open `arc://extensions/`. Turn on **Developer mode**, click **Load unpacked**, and select this project's `extension` folder.
-4. Open **Pull Tab** from Arc's extensions menu. Press **⌘D** on the dashboard to pin it in your Arc sidebar.
+4. Pull Tab opens the dashboard and requests a pinned tab on first install. If it appears under **Today** in Arc, press **⌘D** on the dashboard to move it into the pinned section of your Space. You can reopen the dashboard from Arc’s extensions menu.
+5. Click **Refresh**. An **Updated at** timestamp confirms that the helper and GitHub login are working, even if you have zero open PRs.
+
+## Using Pull Tab
 
 The dashboard refreshes when opened and every two minutes while the tab is running, including in the background. It catches up when you return to a suspended tab. Use **Refresh** for an immediate update. It groups active PRs, drafts, and mixed stacks, shows GitHub review decisions and reviewer names, and keeps the last successful list on-screen if a refresh fails.
 

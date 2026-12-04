@@ -1,20 +1,25 @@
 let openingDashboard;
 
-chrome.action.onClicked.addListener((tab) => {
-  if (openingDashboard) return;
+chrome.action.onClicked.addListener((tab) => showDashboard(tab.windowId));
 
-  openingDashboard = openDashboard(tab.windowId)
-    .catch((error) => console.error("Could not open Pull Tab", error))
-    .finally(() => { openingDashboard = undefined; });
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") showDashboard(chrome.windows.WINDOW_ID_CURRENT, true);
 });
 
-async function openDashboard(windowId) {
+function showDashboard(windowId, pin = false) {
+  if (openingDashboard) return openingDashboard;
+  openingDashboard = openDashboard(windowId, pin)
+    .catch((error) => console.error("Could not open Pull Tab", error))
+    .finally(() => { openingDashboard = undefined; });
+  return openingDashboard;
+}
+
+async function openDashboard(windowId, pin) {
   const url = chrome.runtime.getURL("dashboard.html");
   const [existing] = await chrome.tabs.query({ windowId, url });
+  const tab = existing
+    ? await chrome.tabs.update(existing.id, { active: true })
+    : await chrome.tabs.create({ windowId, url, active: true });
 
-  if (existing) {
-    await chrome.tabs.update(existing.id, { active: true });
-    return;
-  }
-  await chrome.tabs.create({ windowId, url });
+  if (pin && !tab.pinned) await chrome.tabs.update(tab.id, { pinned: true });
 }
