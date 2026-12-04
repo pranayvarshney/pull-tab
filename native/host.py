@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Serve the My Pull Requests extension using the local GitHub CLI login."""
+"""Serve the Pull Tab extension using the local GitHub CLI login."""
 
 import json
 import os

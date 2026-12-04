@@ -39,7 +39,7 @@ async function groupTabs(browser, tabIds, timeoutMs) {
   try {
     const group = async () => {
       const groupId = await browser.tabs.group({ tabIds });
-      await browser.tabGroups.update(groupId, { title: "My Pull Requests", color: "purple" });
+      await browser.tabGroups.update(groupId, { title: "Pull Tab", color: "purple" });
       return true;
     };
     return await Promise.race([

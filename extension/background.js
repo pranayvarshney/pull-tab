@@ -4,7 +4,7 @@ chrome.action.onClicked.addListener((tab) => {
   if (openingDashboard) return;
 
   openingDashboard = openDashboard(tab.windowId)
-    .catch((error) => console.error("Could not open My Pull Requests", error))
+    .catch((error) => console.error("Could not open Pull Tab", error))
     .finally(() => { openingDashboard = undefined; });
 });
 

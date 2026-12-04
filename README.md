@@ -1,4 +1,4 @@
-# My Pull Requests
+# Pull Tab
 
 An Arc and Chrome extension for macOS that lists the open GitHub PRs you authored across every repository your active GitHub CLI account can access, including private repositories. It uses GitHub search through `gh`, independent of the GitHub website's layout. The helper runs only when the extension asks for your PRs and returns PR metadata to the browser.
 
@@ -8,12 +8,12 @@ An Arc and Chrome extension for macOS that lists the open GitHub PRs you authore
 2. Clone the repository into a directory you plan to keep and register the helper.
 
    ```sh
-   git clone https://github.com/pranayvarshney/arc-my-prs.git
-   cd arc-my-prs
+   git clone https://github.com/pranayvarshney/pull-tab.git
+   cd pull-tab
    /usr/bin/python3 install-host.py
    ```
 3. In Arc, open `arc://extensions/`. Turn on **Developer mode**, click **Load unpacked**, and select this project's `extension` folder.
-4. Open **My Pull Requests** from Arc's extensions menu. Press **⌘D** on the dashboard to pin it in your Arc sidebar.
+4. Open **Pull Tab** from Arc's extensions menu. Press **⌘D** on the dashboard to pin it in your Arc sidebar.
 
 The dashboard refreshes when opened and every two minutes while the tab is running, including in the background. It catches up when you return to a suspended tab. Use **Refresh** for an immediate update. It groups active PRs, drafts, and mixed stacks, shows GitHub review decisions and reviewer names, and keeps the last successful list on-screen if a refresh fails.
 

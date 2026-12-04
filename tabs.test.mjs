@@ -33,7 +33,7 @@ test("Skips existing and pending PRs, then groups only new tabs", async () => {
     tabGroups: {
       async update(id, options) {
         assert.equal(id, 14);
-        assert.equal(options.title, "My Pull Requests");
+        assert.equal(options.title, "Pull Tab");
       },
     },
   };

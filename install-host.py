@@ -47,7 +47,7 @@ def main():
 
     manifest = {
         "name": NAME,
-        "description": "GitHub CLI helper for My Pull Requests",
+        "description": "GitHub CLI helper for Pull Tab",
         "path": str(host),
         "type": "stdio",
         "allowed_origins": [f"chrome-extension://{extension_id}/"],
