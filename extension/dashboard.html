@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Pull Requests</title><link rel="icon" href="icon-32.png">
+  <link rel="stylesheet" href="dashboard.css"><script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside>
+      <div class="brand"><img src="icon-32.png" alt="" width="28" height="28"> PR Inbox</div>
+      <nav id="views" aria-label="Pull request views"></nav>
+      <a class="github" href="https://github.com/pulls" target="_blank" rel="noopener">Open GitHub ↗</a>
+    </aside>
+    <main>
+      <header><div><h1 id="heading">My pull requests</h1><p id="summary">Open PRs you authored on GitHub</p></div>
+      <div class="refresh-controls"><button id="refresh" type="button">Refresh</button>
+      <span id="cadence"></span></div></header>
+      <div class="toolbar"><input id="filter" aria-label="Search pull requests" type="search" placeholder="Search by title, repository, or number" disabled>
+      <button id="open" type="button" disabled>Open in tabs</button></div>
+      <p id="notice" role="alert" hidden></p><div id="results"></div>
+      <p id="status" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>
